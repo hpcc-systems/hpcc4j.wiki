@@ -31,3 +31,4 @@
 * WSClient
     * JAPI-41 Add WuRun update to wsworkunits generated code
     * Check for errors in submitted workunit before running
+    * JAPI-44 Filter actual errors in wsworkunitsclient
