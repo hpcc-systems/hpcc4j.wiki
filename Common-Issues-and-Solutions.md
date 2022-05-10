@@ -2,10 +2,11 @@ HPCC4J users should review this list of common _issues and solutions_ before eng
 If a specific issue isn't addressed in this list, feel free to report issues for the development team via [our Jira system](https://track.hpccsystems.com/secure/Dashboard.jspa) (Make sure to specify the project name: "JAPI" when creating new Jira issue).
 
 <details>
-  <summary><b> DFSClient read fails: "Read failure for X copy locations" ... "createRemoteActivity: unathorized"</b></summary>
+  <summary><b>DFSClient read fails: "Read failure for X copy locations"...</b></summary>
 
+### DFSClient read fails: "Read failure for X copy locations"... "createRemoteActivity: unathorized"
 * DFSClient actions are reliant on properly configured "ClusterGroup" Keys on the target HPCC Systems cluster.
-* User should contact the HPCC cluster admin and esure the Keys section is correctly configured
+* User should contact the HPCC cluster admin and ensure the Keys section is correctly configured
 * Sample Keys configuration element: 
 ```
 <Keys>
