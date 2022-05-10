@@ -1,4 +1,3 @@
-# Common Issues and Solutions
 HPCC4J users should review this list of common _issues and solutions_ before engaging the development team.
 If a specific issue isn't addressed in this list, feel free to report issues for the development team via [our Jira system](https://track.hpccsystems.com/secure/Dashboard.jspa) (Make sure to specify the project name: "JAPI" when creating new Jira issue).
 
