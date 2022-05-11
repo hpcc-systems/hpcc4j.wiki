@@ -1,5 +1,5 @@
 HPCC4J users should review this list of common _issues and solutions_ before engaging the development team.
-If a specific issue isn't addressed in this list, feel free to report issues for the development team via [our Jira system](https://track.hpccsystems.com/secure/Dashboard.jspa) (Make sure to specify the project name: "JAPI" when creating new Jira issue).
+If a specific issue isn't addressed in this list, feel free to report issues for the development team via [our Jira system](https://track.hpccsystems.com/browse/JAPI-457?filter=21701&jql=status%20not%20in%20(closed%2C%20Resolved)%20AND%20project%20%3D%20JAPI) (Make sure to specify the project name: "JAPI" when creating new Jira issue).
 
 <details>
   <summary><b>DFSClient read fails: "Read failure for X copy locations"...</b></summary>
