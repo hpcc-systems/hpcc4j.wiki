@@ -20,6 +20,14 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 
 </details>
 <details>
+  <summary><b>Create access denied for scope</b></summary>
+
+### 'Create access denied for scope' error received from ESP
+* This situation usually arises when the caller does not have appropriate file scope access
+* Contact the administrator responsible for the target HPCC cluster
+* It is possible file permissions are not shared across environments. See conversation in below Jira: https://track.hpccsystems.com/browse/JAPI-456
+</details>
+<details>
   <summary><b>Next Q/A</b></summary>
 
 * Answer 1
