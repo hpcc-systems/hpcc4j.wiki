@@ -28,8 +28,61 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 * It is possible file permissions are not shared across environments. See conversation in below Jira: https://track.hpccsystems.com/browse/JAPI-456
 </details>
 <details>
-  <summary><b>Next Q/A</b></summary>
+  <summary><b>Code: '8029' Assertion Error</b></summary>
+  
+### Assertion Errors: Such as: Code: '8029' Message: 'ERROR: cmd=RFCStreamRead, error=Internal Error (3000, assert(required <= maxAvailable()) failed - file: rtlcommon.hpp, line 137) '
+* These are generally caused by a mismatch between the provided 'source record layout' and the record layout on disk.
+* Note this is the 'source record layout' not the projected record layout
+</details>
+<details>
+  <summary><b>Unable to read next record:</b></summary>
+  
+### Unable to read next record: java.util.NoSuchElementException: Fatal read error: Failed to parse next record: Error while parsing field: vault_rid of type: INTEGER:
+* Generally caused by the socket being closed on the server side, unexpectedly. This could be a network connectivity issue or an issue encountered by dafilesrv. 
+* Debug by checking dafilesrv logs
+</details>
+<details>
+  <summary><b>Missing records when reading is finished</b></summary>
 
-* Answer 1
-* Answer 2
+### Missing records when reading is finished
+* If an error is encountered during the read process, such as a network connectivity issue, a partial read of a file will occur.
+* However, an exception will be thrown when this occurs; if an exception is thrown during the read process of a file that file read should be restarted via HPCCRemoteFileReader's resume support. See: HPCCRemoteFileReader.getFileReadResumeInfo().
+* Note: Internally if a connectivity issue occurs the reader will attempt to re-establish a connection 3 times before it gives up and throws an error
+* If resuming the read also fails the read records should be discarded and the file part in question should be read from the beginning.
+</details>
+<details>
+  <summary><b>Long type overflow error message</b></summary>
+
+### Long type overflow error Message
+* HPCC has support for unsigned8 support, but Java does not have a native type that would support that entire range unsigned.
+* However, most of the time unsigned8's are used as unique IDs. 
+* In which case it is ok if those IDs are negative so by default we put unsigned8's in a Java Long, and warn the user when a value overflows and becomes negative.
+* There is an option to treat unsigned8's as BigIntegers
+</details>
+<details>
+  <summary><b>Authentication Issue</b></summary>
+
+### Authentication Issue: Received ERROR from Thor node (x.y.z.w): Code: '-11' Message: 'ERROR: cmd=RFCStreamRead, error=RFSERR_Unknown (4294967285, createRemoteActivity: unathorized)
+* Usually bad user credentials, could also be misconfigured Keys see below
+</details>
+<details>
+  <summary><b>Keys Issue</b></summary>
+
+### Keys Issue: EspException: Audience: user Source: CSoapResponseBinding Message: 2020-08-11 17:32:32 GMT: error:00000000:lib(0):func(0):reason(0) - CLoadedPrivateKeyFromFile: failed to open private key Received ERROR from Thor node (10.173.14.200): Code: '-11' Message: 'ERROR: cmd=RFCStreamRead, error=RFSERR_Unknown (4294967285, createRemoteActivity: unathorized)_ : Failure to read hpcc file part>thor_data400::in::uccv2::20190809::dnb::debtor-400 copy locations: {10.173.14.200, 10.173.14.101} :7601
+* Generally caused by misconfigured keys in the HPCC config for the Thor cluster begin acccessed
+</details>
+<details>
+  <summary><b>Timeout issue</b></summary>
+
+### Timeout issue: java.lang.AssertionError: Failed to write file with error: Row service returned error code: '-7' Message: 'ERROR: cmd=RFCStreamGeneral, error=RFSERR_Unknown (4294967289, createRemoteActivity: authorization expired)
+
+* This is caused by read / write token expiring before it is used.
+* Increasing the timeout is not recommended, best solution is to warm start connections to each file part before reading / writing. That way the tokens get used to start the connections before they expire.
+</details>
+<details>
+  <summary><b>SSL Issue</b></summary>
+
+### SSL Issue
+* If the cluster is using https with a self-signed certificate. Any computers using HPCC4j to communicate with the cluster will need to add the SSL cert to their trusted key store:
+* keytool -import -storepass changeit -noprompt -alias hpccsystems -file /home/hpcc/certificate/certificate.pem -keystore /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/security/cacerts
 </details>
