@@ -86,3 +86,12 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 * If the cluster is using https with a self-signed certificate. Any computers using HPCC4j to communicate with the cluster will need to add the SSL cert to their trusted key store:
 * keytool -import -storepass changeit -noprompt -alias hpccsystems -file /home/hpcc/certificate/certificate.pem -keystore /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/security/cacerts
 </details>
+<details>
+  <summary><b>Certificate for <X.Y.Z.V> doesn't match any of the subject alternative names: [some.domain]</b></summary>
+
+### Certificate for <X.Y.Z.V> doesn't match any of the subject alternative names: [some.domain]
+* SSL based communication between WsClient/DFSClient/Spark-HPCC and HPCC can be affected by invalid security certificates or mismatched connection target. The error message signifies mismatch between certificate SAN and connection target.
+* Ensure the connection target address is covered by the certificate SAN
+* This could require the use of appropriate hostname, and/or addition of said host name mapping in certificate SAN section
+</details>
+
