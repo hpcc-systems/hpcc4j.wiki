@@ -12,6 +12,7 @@ helm install cert-manager jetstack/cert-manager --version v1.1.0
 ```
 
 **Add Root Certificate Authority**
+
 Create a certificate request similar to the following example:
 ```
  [req]
@@ -83,6 +84,7 @@ java.lang.Exception: Exception occured while attempting to connect to row servic
 ```
 
 **Adding Certificates to the Java Trust Store**
+
 We can fix this issue by adding the certificates to the local trust store; Either the root certificate or the individual service certificates can be added to the trust store.
 
 **Trusting Root Certificate**
