@@ -42,7 +42,9 @@ kubectl create secret tls hpcc-local-issuer-key-pair --cert=ca.crt --key=ca.key
 ```
 
 ## Configuring HPCC Systems Certificates
-Now that we have created a certificate authority we need to configure HPCC to utilize the certificate manager / root certificate and enable the rowservice. We can change this configuration by creating and applying a values.yaml file to override the default settings within the HPCC helm charts.
+Now that we have created a certificate authority we need to configure HPCC to utilize the certificate manager / root certificate and enable the rowservice. Note: The rowservice is an internal HPCC Systems service that HPCC4j depends on to read and write data to / from HPCC Systems clusters in a performant and secure manner.
+
+We can change this configuration by creating and applying a values.yaml file to override the default settings within the HPCC helm charts.
 
 **values.yaml:**
 ```yaml
@@ -106,7 +108,7 @@ sudo keytool -import -trustcacerts -cacerts -storepass changeit -noprompt -alias
 sudo keytool -import -trustcacerts -cacerts -storepass changeit -noprompt -alias dafilesrv-public-rowservice-tls -file dafilesrv-public-rowservice-tls.crt
 ```
 
-## Resolving Certificate Domain Name
+## Resolving Certificate Domain Name Locally
 Certificates are attached to a particular domain name when created; by default the HPCC Helm charts will generate the certificates using the **eclwatch.default** domain name. However, your domain name server will not know that the eclwatch.default domain should point to your local IP address; So we will need to add an entry to your local host file so that eclwatch.default resolves correctly.
 
 ```bash
