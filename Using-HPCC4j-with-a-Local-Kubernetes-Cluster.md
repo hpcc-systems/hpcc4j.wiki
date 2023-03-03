@@ -112,7 +112,7 @@ sudo -- sh -c -e "echo '127.0.0.1 eclwatch.default' >> /etc/hosts";
 ```
 
 ## Testing
-Your local cluster should now be available at https://eclwatch.default:8010, however you will still likely need to tell your browser to trust the SSL certificates because the above steps only created trust for Java applications.
+Your local cluster should now be available at https://eclwatch.default:8010, however you will likely need to tell your browser to trust the SSL certificates; as the above steps only created trust for Java applications.
 
 The file utility within DFSClient can be used to test the certificate configuration; If you encounter a PKIX error when running the file utility command then you need to revisit the above steps.
 
