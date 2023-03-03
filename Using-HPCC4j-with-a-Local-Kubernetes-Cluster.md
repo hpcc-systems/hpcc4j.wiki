@@ -1,4 +1,3 @@
-# Using HPCC4j with a Local Kubernetes Cluster
 
 The following guide is based on the HPCC Helm documentation that can found here:
 https://github.com/hpcc-systems/HPCC-Platform/tree/master/helm/examples/certmanager
