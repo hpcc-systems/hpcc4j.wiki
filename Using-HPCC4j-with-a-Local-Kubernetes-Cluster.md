@@ -3,7 +3,6 @@ The following guide is based on the HPCC Helm documentation that can found here:
 https://github.com/hpcc-systems/HPCC-Platform/tree/master/helm/examples/certmanager
 
 ## Certificate Manager Setup
---------------------------------------------------------------------------------------------------------
 During installation the HPCC Systems helm charts utilizes a cetificate manager to generate certificates for the cluster. These certificates are required to create secure connections to the cluster and must be configured in order to utilize HPCC4j. The following steps will setup a local certificate manager within kubernetes:
 
 **Install JetStack Cert Manager**
@@ -42,7 +41,6 @@ kubectl create secret tls hpcc-local-issuer-key-pair --cert=ca.crt --key=ca.key
 ```
 
 ## Configuring HPCC Systems Certificates
---------------------------------------------------------------------------------------------------------
 Now that we have created a certificate authority we need to configure HPCC to utilize the certificate manager / root certficate and enable the rowservice. We can change this configuration by creating and applying a values.yaml file to override the default settings within the HPCC helm charts.
 
 **values.yaml:**
@@ -71,7 +69,6 @@ helm upgrade -f values.yaml myhpcc hpcc/hpcc
 ```
 
 ## Trusting Generated Certificates
---------------------------------------------------------------------------------------------------------
 The certificates that were created during the previous steps come from an unknown certficiate authority (The local certificate authority we created), and are therefore not trusted by default. Since the certficates aren't trusted any attempt to connect to the cluster will fail with an error message indicating that the certificates aren't trusted and/or that building the PKIX path failed.
 
 **Example error message:**
@@ -108,7 +105,6 @@ sudo keytool -import -trustcacerts -cacerts -storepass changeit -noprompt -alias
 ```
 
 ## Resolving Certificate Domain Name
---------------------------------------------------------------------------------------------------------
 Certificates are attached to a particular domain name when created; by default the HPCC Helm charts will generate the certificates using the **eclwatch.default** domain name. However, your domain name server will not know that the eclwatch.default domain should point to your local IP address; So we will need to add an entry to your local host file so that eclwatch.default resolves correctly.
 
 ```bash
@@ -116,7 +112,6 @@ sudo -- sh -c -e "echo '127.0.0.1 eclwatch.default' >> /etc/hosts";
 ```
 
 ## Testing
---------------------------------------------------------------------------------------------------------
 Your local cluster should now be available at https://eclwatch.default:8010, however you will still likely need to tell your browser to trust the SSL certificates because the above steps only created trust for Java applications.
 
 The file utility within DFSClient can be used to test the certificate configuration; If you encounter a PKIX error when running the file utility command then you need to revisit the above steps.
