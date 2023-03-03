@@ -3,7 +3,7 @@ The following guide is based on the HPCC Helm documentation that can found here:
 https://github.com/hpcc-systems/HPCC-Platform/tree/master/helm/examples/certmanager
 
 ## Certificate Manager Setup
-During installation the HPCC Systems helm charts utilizes a cetificate manager to generate certificates for the cluster. These certificates are required to create secure connections to the cluster and must be configured in order to utilize HPCC4j. The following steps will setup a local certificate manager within kubernetes:
+During installation the HPCC Systems helm charts utilizes a certificate manager to generate certificates for the cluster. These certificates are required to create secure connections to the cluster and must be configured in order to utilize HPCC4j. The following steps will setup a local certificate manager within kubernetes:
 
 **Install JetStack Cert Manager**
 ```bash
@@ -41,7 +41,7 @@ kubectl create secret tls hpcc-local-issuer-key-pair --cert=ca.crt --key=ca.key
 ```
 
 ## Configuring HPCC Systems Certificates
-Now that we have created a certificate authority we need to configure HPCC to utilize the certificate manager / root certficate and enable the rowservice. We can change this configuration by creating and applying a values.yaml file to override the default settings within the HPCC helm charts.
+Now that we have created a certificate authority we need to configure HPCC to utilize the certificate manager / root certificate and enable the rowservice. We can change this configuration by creating and applying a values.yaml file to override the default settings within the HPCC helm charts.
 
 **values.yaml:**
 ```yaml
@@ -69,11 +69,11 @@ helm upgrade -f values.yaml myhpcc hpcc/hpcc
 ```
 
 ## Trusting Generated Certificates
-The certificates that were created during the previous steps come from an unknown certficiate authority (The local certificate authority we created), and are therefore not trusted by default. Since the certficates aren't trusted any attempt to connect to the cluster will fail with an error message indicating that the certificates aren't trusted and/or that building the PKIX path failed.
+The certificates that were created during the previous steps come from an unknown certificate authority, the local certificate authority we created, and are therefore not trusted by default. Since the certificates aren't trusted any attempt to connect to the cluster will fail with an error message indicating that the certificates aren't trusted and/or that building the PKIX path failed.
 
 **Example error message:**
 ```
-ERROR RowServiceOutputStream Exception occured while attempting to connect to row service (localhost:7600):
+ERROR RowServiceOutputStream Exception occurred while attempting to connect to row service (localhost:7600):
   PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException:
     unable to find valid certification path to requested target
 
@@ -82,7 +82,7 @@ java.lang.Exception: Exception occured while attempting to connect to row servic
     unable to find valid certification path to requested target
 ```
 
-**Adding Certficates to the Java Trust Store**
+**Adding Certificates to the Java Trust Store**
 We can fix this issue by adding the certificates to the local trust store; Either the root certificate or the individual service certificates can be added to the trust store.
 
 **Trusting Root Certificate**
