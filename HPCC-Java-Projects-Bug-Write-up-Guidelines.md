@@ -7,7 +7,8 @@ Users are encouraged to disclose suspected bugs and are asked to adhere to the f
     * Review existing (open/closed) Jiras to avoid duplicates and to find accepted solutions
 * Confirm the issue is directly related to HPCC logic
     * Reproduce issue with as little 3rd party logic as possible
-    * DFSClient users can use the DfsClient ([FileUtility](https://nam11.safelinks.protection.outlook.com/?url=https%3A%2F%2Fgithub.com%2Fhpcc-systems%2Fhpcc4j%2Fblob%2Fmaster%2Fdfsclient%2Fsrc%2Fmain%2Fjava%2Forg%2Fhpccsystems%2Fdfs%2Fclient%2FFileUtility.java&data=05%7C01%7CRodrigo.Pastrana%40lexisnexisrisk.com%7C935fd37647b14ee1528808db24cd6a03%7C9274ee3f94254109a27f9fb15c10675d%7C0%7C0%7C638144236889731197%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C3000%7C%7C%7C&sdata=yDiZjPjB1CR3BcdrnRjnsdeoss65SuyL3KnTYtMDmy8%3D&reserved=0)) to reproduce file stream issues.
+    * DFSClient users can use the DfsClient ([FileUtility](https://github.com/hpcc-systems/hpcc4j/blob/master/dfsclient/src/main/java/org/hpccsystems/dfs/client/FileUtility.java)) to reproduce file stream issues.
+        * Sample usage: ([FileUtility JUnit tests](https://github.com/hpcc-systems/hpcc4j/blob/76c68b7665cdf0c8be3119295d78e63e5e76d44c/dfsclient/src/test/java/org/hpccsystems/dfs/client/FileUtilityTest.java))
 * If the issue is confirmed to be an HPCC bug create a Jira with all information needed to reproduce the issue
     * Provide clear and descriptive title and summary of the issue
     * Include Java JRE/JDE provider/version
@@ -19,4 +20,4 @@ Users are encouraged to disclose suspected bugs and are asked to adhere to the f
     * Provide all supporting logs  
         * Java library reports logs to hpcc4j logger
         * ESP logs are very informative and should be included (might need to request from ops team)
-        * For file stream issues, DAFILESRV logs should also be included(sp) (might need to request from ops team)
+        * For file stream issues, DAFILESRV logs should also be included (might need to request from ops team)
