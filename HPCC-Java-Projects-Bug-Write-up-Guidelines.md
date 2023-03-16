@@ -5,7 +5,7 @@ Users are encouraged to disclose suspected bugs and are asked to adhere to the f
     * Review existing (open/closed) Jiras to avoid duplicates and to find accepted solutions
 * Confirm the issue is directly related to HPCC logic
     * Reproduce issue with as little 3rd party logic as possible
-    * DFSClient users can use the DfsClient ([FileUtility](https://github.com/hpcc-systems/hpcc4j/blob/master/dfsclient/src/main/java/org/hpccsystems/dfs/client/FileUtility.java)) to reproduce file stream issues.
+    * DFSClient users can use the ([DfsClient FileUtility](https://github.com/hpcc-systems/hpcc4j/blob/master/dfsclient/src/main/java/org/hpccsystems/dfs/client/FileUtility.java)) to reproduce file stream issues.
         * Sample usage: ([FileUtility JUnit tests](https://github.com/hpcc-systems/hpcc4j/blob/76c68b7665cdf0c8be3119295d78e63e5e76d44c/dfsclient/src/test/java/org/hpccsystems/dfs/client/FileUtilityTest.java))
 * If the issue is confirmed to be an HPCC bug create a Jira with all information needed to reproduce the issue
     * Provide clear and descriptive title and summary of the issue
