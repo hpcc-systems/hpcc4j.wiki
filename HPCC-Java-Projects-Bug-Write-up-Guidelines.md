@@ -1,5 +1,3 @@
-# HPCC Java Projects Bug Write-up Guidelines
-
 Users are encouraged to disclose suspected bugs and are asked to adhere to the following guidelines in order to effectively and accurately triage and resolve issues.
 
 * Confirm the issue is indeed a bug before reaching out to the developers or opening a bug ticket. 
