@@ -95,3 +95,19 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 * This could require the use of appropriate hostname, and/or addition of said host name mapping in certificate SAN section
 </details>
 
+<details>
+  <summary><b>Timeouts during Writing or Reading</b></summary>
+
+### Timeouts during Writing or Reading
+* When the initial request to either begin reading or begin writing an HPCC File is sent, an access token is created that will timeout by default after a few minutes.
+* A connection to each of the nodes in the remote cluster must be opened up before the access token has expired.
+* An HpccRemoteFileReader or HpccRemoteFileWriter should be created for each DataPartition before any records are read / written; This will establish the needed connections before the access token expires.
+</details>
+
+<details>
+<summary><b>Sporadic "Unable to parse next record" errors while reading</b></summary>
+
+### Sporadic "Unable to parse next record" errors while reading
+* Since this error is occurring sporadically the file being read is not corrupt, but some other issue is causing the record parser state to become invalid.
+* This can occur if an HpccRemoteFileReader is accessed from multiple threads
+</details>
