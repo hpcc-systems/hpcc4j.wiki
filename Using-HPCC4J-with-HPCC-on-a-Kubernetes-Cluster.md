@@ -35,7 +35,7 @@ Create a certificate request similar to the following example:
  basicConstraints=CA:true,pathlen:1
 ```
 
-Create the root certificate via OpenSSL and added it to a Kubernetes secret.
+Create the root certificate via OpenSSL and add it to a Kubernetes secret.
 ```bash
 openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -sha256 -days 1825 -out ca.crt -config ca-req.cfg
 kubectl create secret tls hpcc-local-issuer-key-pair --cert=ca.crt --key=ca.key
