@@ -64,7 +64,7 @@ dafilesrv:
 
 Installing an HPCC cluster with configuration changes:
 ```bash
-helm install myhpcc hpcc/ --set global.image.version=latest -f values.yaml
+helm install myhpcc hpcc/hpcc --set global.image.version=latest -f values.yaml
 ```
 
 These configuration changes can also be made after the HPCC cluster has been installed via helm upgrade:
@@ -86,34 +86,30 @@ java.lang.Exception: Exception occured while attempting to connect to row servic
     unable to find valid certification path to requested target
 ```
 
-**Adding Certificates to the Java Trust Store**
-
-We can fix this issue by adding the certificates to the local trust store; Either the root certificate or the individual service certificates can be added to the trust store.
-
-**Trusting Root Certificate**
-```
-sudo keytool -import -trustcacerts -cacerts -storepass changeit -noprompt -alias hpcc-local-issuer -file ca.crt
-```
-
-**Trusting Service Certificates**
-
-In order to trust the individual service certificates we will first need to extract them from their kubernetes secrets:
-```bash
-kubectl get secret eclwatch-public-eclwatch-tls -o 'go-template={{ index .data "tls.crt" }}' | base64 -d > eclwatch-public-eclwatch-tls.crt
-kubectl get secret dafilesrv-public-rowservice-tls -o 'go-template={{ index .data "tls.crt" }}' | base64 -d > dafilesrv-public-rowservice-tls.crt
-```
-
-Adding the extracted service certificates to our local trust store:
-```bash
-sudo keytool -import -trustcacerts -cacerts -storepass changeit -noprompt -alias eclwatch-public-eclwatch-tls -file eclwatch-public-eclwatch-tls.crt
-sudo keytool -import -trustcacerts -cacerts -storepass changeit -noprompt -alias dafilesrv-public-rowservice-tls -file dafilesrv-public-rowservice-tls.crt
-```
-
 ## Resolving Certificate Domain Name Locally
 Certificates are attached to a particular domain name when created; by default the HPCC Helm charts will generate the certificates using the **eclwatch.default** domain name. However, your domain name server will not know that the eclwatch.default domain should point to your local IP address; So we will need to add an entry to your local host file so that eclwatch.default resolves correctly.
 
 ```bash
 sudo -- sh -c -e "echo '127.0.0.1 eclwatch.default' >> /etc/hosts";
+sudo -- sh -c -e "echo '127.0.0.1 rowservice.default' >> /etc/hosts";
+sudo -- sh -c -e "echo '127.0.0.1 sql2ecl.default' >> /etc/hosts";
+```
+
+**Adding Certificates to the Java Trust Store**
+
+We can fix this issue by adding the certificates to the local trust store; Either the root certificate or the individual service certificates can be added to the trust store.
+
+**Trusting Service Certificates**
+
+Download TLS certificate and add it to the Java keystore.
+
+```bash
+        openssl s_client -showcerts -connect eclwatch.default:8010 < /dev/null | openssl x509 -outform DER > cert.der
+        sudo keytool -import -keystore $JAVA_HOME/jre/lib/security/cacerts -storepass changeit -noprompt -alias eclwatch-tls -file cert.der
+        openssl s_client -showcerts -connect rowservice.default:7600 < /dev/null | openssl x509 -outform DER > cert.der
+        sudo keytool -import -keystore $JAVA_HOME/jre/lib/security/cacerts -storepass changeit -noprompt -alias dafilesrv-tls -file cert.der
+        openssl s_client -showcerts -connect sql2ecl.default:8510 < /dev/null | openssl x509 -outform DER > cert.der
+        sudo keytool -import -keystore $JAVA_HOME/jre/lib/security/cacerts -storepass changeit -noprompt -alias sqltoecl-tls -file cert.der
 ```
 
 ## Testing
