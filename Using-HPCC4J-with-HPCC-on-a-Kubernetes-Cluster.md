@@ -86,6 +86,8 @@ java.lang.Exception: Exception occured while attempting to connect to row servic
     unable to find valid certification path to requested target
 ```
 
+We can fix this issue by adding the certificates to the local trust store and adding an entry to our hosts file for the domain names associated with the certificates.
+
 ## Resolving Certificate Domain Name Locally
 Certificates are attached to a particular domain name when created; by default the HPCC Helm charts will generate the certificates using the **eclwatch.default** domain name. However, your domain name server will not know that the eclwatch.default domain should point to your local IP address; So we will need to add an entry to your local host file so that eclwatch.default resolves correctly.
 
@@ -96,10 +98,6 @@ sudo -- sh -c -e "echo '127.0.0.1 sql2ecl.default' >> /etc/hosts";
 ```
 
 **Adding Certificates to the Java Trust Store**
-
-We can fix this issue by adding the certificates to the local trust store; Either the root certificate or the individual service certificates can be added to the trust store.
-
-**Trusting Service Certificates**
 
 Download TLS certificate and add it to the Java keystore.
 
