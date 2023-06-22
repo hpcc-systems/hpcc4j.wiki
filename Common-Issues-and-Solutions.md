@@ -9,7 +9,7 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 * It's been noticed that Axis2 generated stub code representing repeating (array) fields might utilize the following naming scheme &lt;fieldName&gt;_type&lt;X&gt;
 *  Where X is a counter which is incremented for each distinct field in the service with shared name and the index assigned to a given field can fluctuate.
 * For instance in wsclient prior to 9.0.x, org/hpccsystems/ws/client/wrappers/gen/wsworkunits/Activities_type0Wrapper.java represented container of WUDetailsActivityInfoWrapper, but after 9.0.x it represents a container of WUResponseScopeWrapper instead.
-* SOLUTION: Users are asked to update their code to match the new wrapper class naming.
+* Work-around: Users are asked to update their code to match the new wrapper class naming.
 * Please track proper solution here: https://track.hpccsystems.com/browse/JAPI-516
 </details>
   
