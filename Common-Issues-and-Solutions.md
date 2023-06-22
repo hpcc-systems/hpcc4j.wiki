@@ -2,6 +2,19 @@ HPCC4J users should review this list of common _issues and solutions_ before eng
 If a specific issue isn't addressed in this list, feel free to report issues for the development team via [our Jira system](https://track.hpccsystems.com/browse/JAPI-457?jql=project%20%3D%20JAPI%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened%2C%20%22Merge%20Pending%22%2C%20New%2C%20Active%2C%20%22In%20Review%22%2C%20Discussing%2C%20%22Awaiting%20Information%22%2C%20Accepted%2C%20Scheduled%2C%20Unresourced%2C%20Investigating%2C%20%22Next%22)) (Make sure to specify the project name: "JAPI" when creating new Jira issue).
 
 <details>
+  <summary><b>Incompatible Wrapper Types Java build-time error</b></summary>
+
+### 'Incompatible Wrapper Types Java build-time error'
+* Axis2 generated client code can unexpectedly change class name in rare situations
+* It's been noticed that Axis2 generated stub code representing repeating (array) fields might utilize the following naming scheme <fieldName>_type<X>
+*  Where X is a counter which is incremented for each distinct field in the service with shared name and the index assigned to a given field can fluctuate.
+* For instance in wsclient prior to 9.0.x, org/hpccsystems/ws/client/wrappers/gen/wsworkunits/Activities_type0Wrapper.java represented container of WUDetailsActivityInfoWrapper, but after 9.0.x it represents a container of WUResponseScopeWrapper instead.
+* SOLUTION: Users are asked to update their code to match the new wrapper class naming.
+* Please track proper solution here: https://track.hpccsystems.com/browse/JAPI-516
+</details>
+  
+
+<details>
   <summary><b>DFSClient read fails: "Read failure for X copy locations"...</b></summary>
 
 ### DFSClient read fails: "Read failure for X copy locations"... "createRemoteActivity: unathorized"
