@@ -99,7 +99,7 @@ sudo -- sh -c -e "echo '127.0.0.1 sql2ecl.default' >> /etc/hosts";
 
 **Adding Certificates to the Java Trust Store**
 
-Download TLS certificate and add it to the Java keystore.
+Download TLS certificate and add it to the Java keystore. **Note:** the path to the keystore below may need to be updated. As an example in some installations the path would instead be: ```$JAVA_HOME/lib/security/cacerts```
 
 ```bash
 openssl s_client -showcerts -connect eclwatch.default:8010 < /dev/null | openssl x509 -outform DER > cert.der
