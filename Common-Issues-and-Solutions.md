@@ -124,3 +124,17 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 * Since this error is occurring sporadically the file being read is not corrupt, but some other issue is causing the record parser state to become invalid.
 * This can occur if an HpccRemoteFileReader is accessed from multiple threads
 </details>
+
+<details>
+<summary><b>Missing function signatures on JDK 8</b></summary>
+
+### Missing function signatures on JDK 8
+* Prior to 9.2.x the HPCC4j libraries were compiled for Java 8 but linked against the development environment JDK version on our build server, which was JDK 11. This generally doesn't cause any issues, but can cause an issue if a function signature changed between JDK 8 & 11, ByteBuffer as an example of had function signature changes. If you encounter this issue the easiest solution is to upgrade to version 9.2.x.
+</details>
+
+<details>
+<summary><b>DocumentBuilder Feature Secure Processing not supported</b></summary>
+
+### DocumentBuilder Feature Secure Processing not supported
+* The HPCC4j project requires certain security features to be available within the javax.xml.parsers.* implementation to avoid security vulnerabilities. If your project overrides the default javax.xml.parsers implementation it will need to provide an implementation that has the support for the standard security features. It is also possible that there could be a conflict between dependencies that causes this issue in which case excluding the conflicting dependency.
+</details>
