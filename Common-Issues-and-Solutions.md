@@ -138,3 +138,10 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 ### DocumentBuilder Feature Secure Processing not supported
 * The HPCC4j project requires certain security features to be available within the javax.xml.parsers.* implementation to avoid security vulnerabilities. If your project overrides the default javax.xml.parsers implementation it will need to provide an implementation that has the support for the standard security features. It is also possible that there could be a conflict between dependencies that causes this issue in which case excluding the conflicting dependency.
 </details>
+
+<details>
+<summary><b>Failure to read / write individual file parts</b></summary>
+
+### Failure to read / write individual file parts
+* Writing or reading individual file parts may fail if the signing keys are invalid on a particular node or nodes. This is typically due to an issue that occurs during installation, and can be corrected by updating the keys on the problematic nodes or all keys across the HPCC cluster.
+</details>
