@@ -146,6 +146,7 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 * Writing or reading individual file parts may fail if the signing keys are invalid on a particular node or nodes. This is typically due to an issue that occurs during installation, and can be corrected by updating the keys on the problematic nodes or all keys across the HPCC cluster.
 </details>
 
+<details>
 <summary><b>Publish failed due to missing file parts</b></summary>
 
 ### Publish failed due to missing file parts
