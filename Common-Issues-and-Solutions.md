@@ -153,3 +153,12 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 * This issue could be due to an issue like the signature verification failure above, but could also be a problem on the client application side where an error caused a particular file part to not be written.
 * The HPCC4j logs contain file read / write stop messages that can be used to debug if file parts are being correctly opened and closed. This should be the first place to start when debugging this issue. Additional information such as record layout used to write the file parts is also available when increasing the log level to trace.
 </details>
+
+<details>
+<summary><b>HTTPS hostname wrong: should be &lt;some_correct_domain.net&gt; </b></summary>
+
+### HTTPS hostname wrong: should be &lt;some_correct_domain.net&gt;
+* This issue could be due to a mismatch between the domain name listed on the SSL certificate of the HPCC systems cluster, or it could be related to a domain name that is invalid.
+* Note some version of Java 8 incorrectly treated underscores in domain names as invalid characters, upgrading to a patched version of the Java runtime should correct this issue.
+</details>
+
