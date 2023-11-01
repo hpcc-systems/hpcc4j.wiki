@@ -162,3 +162,10 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 * Note some version of Java 8 incorrectly treated underscores in domain names as invalid characters, upgrading to a patched version of the Java runtime should correct this issue.
 </details>
 
+<details>
+<summary><b>Landing Zone Regression: Affecting Versions: 9.0.0-9.0.52, 9.2.0-9.2.30, 9.4.0-9.4.4</b></summary>
+
+### Landing Zone Regression: Affecting Versions: 9.0.0-9.0.52, 9.2.0-9.2.30, 9.4.0-9.4.4
+* A regression in ESP caused some HPCC4j features to begin failing in the afore mentioned versions. The features that were affected are those that utilize landing zones such as the WSFileIO and FileSpray APIs. Upgrading the HPCC platform version to the latest point version will address these issues. <b> Note: When running the 9.4.8+ HPCC4j unit tests against versions within the above range expect test failures. </b>
+</details>
+
