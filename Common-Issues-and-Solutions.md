@@ -166,6 +166,12 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 <summary><b>Landing Zone Regression: Affecting Versions: 9.0.0-9.0.52, 9.2.0-9.2.30, 9.4.0-9.4.4</b></summary>
 
 ### Landing Zone Regression: Affecting Versions: 9.0.0-9.0.52, 9.2.0-9.2.30, 9.4.0-9.4.4
-* A regression in ESP caused some HPCC4j features to begin failing in the afore mentioned versions. The features that were affected are those that utilize landing zones such as the WSFileIO and FileSpray APIs. Upgrading the HPCC platform version to the latest point version will address these issues. <b> Note: When running the 9.4.8+ HPCC4j unit tests against versions within the above range expect test failures. </b>
+* A regression in ESP caused some HPCC4j features to begin failing in the above versions. The features that were affected are those that utilize landing zones such as the WSFileIO and FileSpray APIs. Upgrading the HPCC platform version to the latest point version will address these issues. <b> Note: When running the 9.4.8+ HPCC4j unit tests against versions within the above range expect test failures. </b>
 </details>
 
+<details>
+<summary><b>DFSClient File Read Failure on Indexes</b></summary>
+
+### DFSClient File Read Failure on Indexes
+* A bug in the HPCC platform dafilesrv process is causing the process to crash when HPCC4j attempts to read the TLK file part of some index files. The TLK file part is used to do localized filtering of partitions within HPCC4j, but is not needed to successfully read the entire index file. An option was added to HPCC4j 9.4.8 to turn off the TLK prefetch and allow the file read to continue without utilizing the TLK. This prevents the dafilesrv process from crashing and allows for reading of the entire index without error. <b> Note: When turning of the TLK feature filtering will not occur and the entire dataset will be returned regardless of any provided filter. See DFSIndexTest.tlkBypassTest for example usage.</b>
+</details>
