@@ -46,13 +46,15 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 ### Assertion Errors: Such as: Code: '8029' Message: 'ERROR: cmd=RFCStreamRead, error=Internal Error (3000, assert(required <= maxAvailable()) failed - file: rtlcommon.hpp, line 137) '
 * These are generally caused by a mismatch between the provided 'source record layout' and the record layout on disk.
 * Note this is the 'source record layout' not the projected record layout
+* First step in debugging this issue should be to use the DFSClient FileUtility to read the individual partitions that are failing. If the FileUtility is able to read the file parts then the issue is likely in the client's meta-data handling code.
 </details>
 <details>
   <summary><b>Unable to read next record:</b></summary>
   
 ### Unable to read next record: java.util.NoSuchElementException: Fatal read error: Failed to parse next record: Error while parsing field: vault_rid of type: INTEGER:
-* Generally caused by the socket being closed on the server side, unexpectedly. This could be a network connectivity issue or an issue encountered by dafilesrv. 
-* Debug by checking dafilesrv logs
+* This error represents a misalignment within the read stream, connectivity issues to dafilesrv, or a problem with the file itself. 
+* First step in debugging this issue should be to use the FileUtility to read the problematic file parts. If the FileUtility is able to read the file this points to a misalignment in the read stream. This has occurred in the past due to invalid record layout meta-data and / or a single reader being accessed from multiple threads without a synchronization mechanism.
+* If the FileUtility fails to read the file then the next debugging step should be to check the dafilesrv logs for potential crashes / restarts and verify the file can be read in its entirety from within HPCC.
 </details>
 <details>
   <summary><b>Missing records when reading is finished</b></summary>
