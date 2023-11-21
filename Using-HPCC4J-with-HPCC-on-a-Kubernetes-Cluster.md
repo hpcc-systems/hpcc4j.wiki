@@ -8,6 +8,7 @@ During installation the HPCC Systems helm charts utilizes a certificate manager 
 **Install JetStack Cert Manager**
 ```bash
 helm repo add jetstack https://charts.jetstack.io
+kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.10.0/cert-manager.crds.yaml
 helm install cert-manager jetstack/cert-manager --version v1.1.0
 ```
 
@@ -71,6 +72,8 @@ These configuration changes can also be made after the HPCC cluster has been ins
 ```bash
 helm upgrade -f values.yaml myhpcc hpcc/hpcc
 ```
+
+****Troubleshooting Note:**** If you run into an issue where the HPCC helm charts complain about cert-manager missing make sure to apply the cert-manager.crds.yaml in the above Certificate Manager Setup step, and then verify cert-manager.io/v1 is listed in the output of ```kubectl api-versions```
 
 ## Trusting Generated Certificates
 The certificates that were created during the previous steps come from an unknown certificate authority, the local certificate authority we created, and are therefore not trusted by default. Since the certificates aren't trusted any attempt to connect to the cluster will fail with an error message indicating that the certificates aren't trusted and/or that building the PKIX path failed.
