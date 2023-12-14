@@ -59,6 +59,17 @@ dafilesrv:
     service:
       servicePort: 7600
       visibility: global
+  - name: direct-access
+    disabled: true
+    application: directio
+    service:
+      servicePort: 7200
+      visibility: local
+  - name: spray-service
+    application: spray
+    service:
+      servicePort: 7300
+      visibility: cluster
 ```
 
 **Applying Helm Configuration Changes**
