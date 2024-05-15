@@ -55,7 +55,7 @@ If you have installed VSCode with the recommended extensions the test suite can 
 
 Each subproject, test class and even individual test methods can be run from within the Testing tab in VScode.
 
-**Note:** When running tests we look for specific environment variables to configure the HPCC Systems cluster to run against. These environment variables can be set at an OS level or you can temporarily change the defaults in BaseRemoteTest.java.
+**Note:** When running tests the test suite look for specific environment variables to configure the HPCC Systems cluster to run against. These environment variables can be set at an OS level or you can temporarily change the defaults in BaseRemoteTest.java for testing purposes.
 
 **Relevant Env. Variables:**
 - hpccconn
