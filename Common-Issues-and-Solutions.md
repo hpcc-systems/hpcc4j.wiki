@@ -95,6 +95,15 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 * Increasing the timeout is not recommended, best solution is to warm start connections to each file part before reading / writing. That way the tokens get used to start the connections before they expire.
 </details>
 <details>
+<summary><b>ReadTimeout Issue</b></summary>
+
+### ReadTimeout Issue: Error while attempting to read row service response
+
+* This issue occurs when the row service doesn't respond within the expected timeout for a request. (Default 15s)
+* There was an issue on the HPCC platform side that caused this issue to occur on baremetal for version 9.6.4-9.6.24 and on Kubernetes clusters or row services configured with SSL on version upto 9.8.8
+* If your cluster is not one of the above affected version try increasing the socket operation timeout used in HPCCRemoteFileReader / HPCCRemoteFileWriter
+</details>
+<details>
   <summary><b>SSL Issue</b></summary>
 
 ### SSL Issue
