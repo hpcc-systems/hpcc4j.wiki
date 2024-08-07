@@ -148,6 +148,23 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 
 ### DocumentBuilder Feature Secure Processing not supported
 * The HPCC4j project requires certain security features to be available within the javax.xml.parsers.* implementation to avoid security vulnerabilities. If your project overrides the default javax.xml.parsers implementation it will need to provide an implementation that has the support for the standard security features. It is also possible that there could be a conflict between dependencies that causes this issue in which case excluding the conflicting dependency.
+* Example of a conflicting pom configuration coming from Spark and excluding the dependency:<br>
+&lt;dependency&gt;<br>
+      &lt;groupId&gt;org.apache.spark&lt;/groupId&gt;<br>
+      &lt;artifactId&gt;spark-sql_${scala.binary.version}&lt;/artifactId&gt;<br>
+      &lt;version&gt;${spark.runtime.version}&lt;/version&gt;<br>
+      &lt;exclusions&gt;<br>
+        &lt;exclusion&gt;<br>
+          &lt;groupId&gt;xerces&lt;/groupId&gt;<br>
+          &lt;artifactId&gt;xercesImpl&lt;/artifactId&gt;<br>
+        &lt;/exclusion&gt;<br>
+        &lt;exclusion&gt;<br>
+          &lt;groupId&gt;xerces&lt;/groupId&gt;<br>
+          &lt;artifactId&gt;xmlParserAPIs&lt;/artifactId&gt;<br>
+        &lt;/exclusion&gt;<br>
+      &lt;/exclusions&gt;<br>
+      &lt;scope&gt;provided&lt;/scope&gt;<br>
+    &lt;/dependency&gt;
 </details>
 
 <details>
