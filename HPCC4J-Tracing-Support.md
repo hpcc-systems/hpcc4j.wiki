@@ -109,4 +109,9 @@ java -javaagent:/path/to/opentelemetry-javaagent.jar -jar my-hpcc-application.ja
 -Dotel.exporter.otlp.endpoint=http://localhost:4318
 -Dotel.service.name=MyHPCCAppName
 ```
+## Sample Trace Visualization
+
+### Sample visualization of a transaction triggered from an HPCC4J API call. The diagram includes spans representing units of work within the HPCC4J library, network requests to HPCC components, ESP and HThor spans.
+![image](https://github.com/user-attachments/assets/c61c9b9b-062b-497b-97d8-c590b00d5b0a)
+
 
