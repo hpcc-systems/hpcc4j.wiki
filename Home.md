@@ -5,4 +5,4 @@ Welcome to the hpcc4j wiki!
 * [Using HPCC4J against HPCC on K8s](https://github.com/hpcc-systems/hpcc4j/wiki/Using-HPCC4J-with-HPCC-on-a-Kubernetes-Cluster)
 * [Running Test Suite](https://github.com/hpcc-systems/hpcc4j/wiki/Running-Individual-Unit-Tests)
 * [Performance Notes](https://github.com/hpcc-systems/hpcc4j/wiki/Performance-Notes)
-
+* [HPCC4J Tracing Support](https://github.com/hpcc-systems/hpcc4j/wiki/HPCC4J-Tracing-Support)
