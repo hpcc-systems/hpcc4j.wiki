@@ -58,7 +58,7 @@ md5sum /home/hpcc/certificate/key.pem /home/hpcc/certificate/public.key.pem
 ```
 Compare the output across all nodes. If the MD5 hash values are identical, the keys have been correctly synchronized. If there are discrepancies, re-sync the keys and verify again.
 
-### Step 5: Restart HPCC Services
+### Step 5: Restart HPCC Rowservice and ESP
 Once the configuration and keys are updated across the cluster, the ESP and Dafilesrv services need to be restarted for these changes to take affect.
 
 ```bash
