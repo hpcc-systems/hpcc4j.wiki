@@ -76,7 +76,7 @@ dafilesrv:
 
 Installing an HPCC cluster with configuration changes:
 ```bash
-helm install myhpcc hpcc/hpcc --set global.image.version=latest -f values.yaml
+helm install myhpcc hpcc/hpcc -f values.yaml
 ```
 
 These configuration changes can also be made after the HPCC cluster has been installed via helm upgrade:
