@@ -8,8 +8,8 @@ During installation the HPCC Systems helm charts utilizes a certificate manager 
 **Install JetStack Cert Manager**
 ```bash
 helm repo add jetstack https://charts.jetstack.io
-kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.11.0/cert-manager.crds.yaml
-helm install cert-manager jetstack/cert-manager --version v1.11.0
+kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.12.6/cert-manager.crds.yaml
+helm install cert-manager jetstack/cert-manager --version v1.12.6
 ```
 
 **Add Root Certificate Authority**
