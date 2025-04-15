@@ -1,7 +1,7 @@
 Users are encouraged to disclose suspected bugs and are asked to adhere to the following guidelines in order to effectively and accurately triage and resolve issues.
 
 * Confirm that the targeted HPCC Systems Cluster version is supported.
-    * Rowservice clients, using file reading / writing support see: ([Redbook entry on Rowservice Versions:]https://hpccsystems.atlassian.net/wiki/spaces/hpcc/pages/173867031/HPCC+Systems+9.10.x+Releases#Rowservice-issue))
+    * Rowservice clients, using file reading / writing support see: ([Redbook entry on Rowservice Versions:](https://hpccsystems.atlassian.net/wiki/spaces/hpcc/pages/173867031/HPCC+Systems+9.10.x+Releases#Rowservice-issue))
 * Confirm the issue is indeed a bug before reaching out to the developers or opening a bug ticket. 
     * Please review the ([HPCC Java Projects common issues](https://nam11.safelinks.protection.outlook.com/?url=https%3A%2F%2Fgithub.com%2Fhpcc-systems%2Fhpcc4j%2Fwiki%2FCommon-Issues-and-Solutions&data=05%7C01%7CRodrigo.Pastrana%40lexisnexisrisk.com%7C935fd37647b14ee1528808db24cd6a03%7C9274ee3f94254109a27f9fb15c10675d%7C0%7C0%7C638144236889731197%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C3000%7C%7C%7C&sdata=jE8VEqxjMffMa2DaqgFVqPdlMqhU%2FwfaJNVsEUEY5pc%3D&reserved=0)) wiki entry
     * Review existing (open/closed) Jiras to avoid duplicates and to find accepted solutions
