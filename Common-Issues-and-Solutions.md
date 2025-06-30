@@ -203,3 +203,17 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 ### DFSClient File Read Failure on Indexes
 * A bug in the HPCC platform dafilesrv process is causing the process to crash when HPCC4j attempts to read the TLK file part of some index files. The TLK file part is used to do localized filtering of partitions within HPCC4j, but is not needed to successfully read the entire index file. An option was added to HPCC4j 9.4.8 to turn off the TLK prefetch and allow the file read to continue without utilizing the TLK. This prevents the dafilesrv process from crashing and allows for reading of the entire index without error. <b> Note: When turning of the TLK feature filtering will not occur and the entire dataset will be returned regardless of any provided filter. See DFSIndexTest.tlkBypassTest for example usage.</b>
 </details>
+
+<details>
+<summary><b>WsClient requests fail due to: 'WS Client Stub not available.' error</b></summary>
+
+### WS Client Stub not available.
+* All wsclient based requests rely on successful initialization of the "WS Client Stub" which is accomplished by establishing a connection to the target ECLWatch (HPCC web server).
+* If the connection is not successful the wsclient library is not able to fulfill the user request.
+* There are many reasons for this failure including:
+1.  Invalid or missing connection configuration
+2. Target HPCC EclWatch is not available
+3. Invalid, expired or missing credentials
+4. VPN, firewall, peering problems
+5. Not as common, incompatible Axis2 libraries in project. As of HPCC4J 9.12.x, wsclient requires Axis2 2.x, if the project includes older Axis libraries, the user might observe AxisConfigBuilder issues and will need to either target a pre-9.12.x wsclient, or update included Axis2 libs to 2.x+
+</details>
