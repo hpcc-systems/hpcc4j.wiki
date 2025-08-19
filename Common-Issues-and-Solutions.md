@@ -2,6 +2,16 @@ HPCC4J users should review this list of common _issues and solutions_ before eng
 If a specific issue isn't addressed in this list, feel free to report issues for the development team via [our Jira system](https://track.hpccsystems.com/browse/JAPI-457?jql=project%20%3D%20JAPI%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened%2C%20%22Merge%20Pending%22%2C%20New%2C%20Active%2C%20%22In%20Review%22%2C%20Discussing%2C%20%22Awaiting%20Information%22%2C%20Accepted%2C%20Scheduled%2C%20Unresourced%2C%20Investigating%2C%20%22Next%22)) (Make sure to specify the project name: "JAPI" when creating new Jira issue).
 
 <details>
+  <summary><b>Java.lang.NoSuchMethodError</b></summary>
+
+### 'Java.lang.NoSuchMethodError'
+* This error is typically caused by either a missing dependency or conflicting version of a dependency on the Java class path.
+* If using the *-jar-with-dependencies.jar artifact, the issue is likely a conflicting version on the system, otherwise the issue is likely caused by a missing dependency.
+* Missing dependencies can either be resolved by utilizing the *-jar-with-dependencies.jar or running the mvn dependency:tree to find missing dependencies.
+</details>
+  
+
+<details>
   <summary><b>Incompatible Wrapper Types Java build-time error</b></summary>
 
 ### 'Incompatible Wrapper Types Java build-time error'
