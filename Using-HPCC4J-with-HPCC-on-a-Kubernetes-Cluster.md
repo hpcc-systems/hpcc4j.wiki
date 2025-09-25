@@ -14,7 +14,7 @@ helm install cert-manager jetstack/cert-manager --version v1.12.16
 
 **Add Root Certificate Authority**
 
-Create a certificate request similar to the following example:
+Create a certificate request similar to the following example and **save it as ca-req.cfg**:
 ```
  [req]
  default_bits           = 2048
