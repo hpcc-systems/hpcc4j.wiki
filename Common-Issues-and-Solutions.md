@@ -217,7 +217,7 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 <details>
 <summary><b>WsClient requests fail due to: 'WS Client Stub not available.' error</b></summary>
 
-### WS Client Stub not available.
+### Unable to determine HPCC version, BaseHPCCClient failed to establish connection or WS Client Stub not available.
 * All wsclient based requests rely on successful initialization of the "WS Client Stub" which is accomplished by establishing a connection to the target ECLWatch (HPCC web server).
 * If the connection is not successful the wsclient library is not able to fulfill the user request.
 * There are many reasons for this failure including:
@@ -226,4 +226,9 @@ If a specific issue isn't addressed in this list, feel free to report issues for
 3. Invalid, expired or missing credentials
 4. VPN, firewall, peering problems
 5. Not as common, incompatible Axis2 libraries in project. As of HPCC4J 9.12.x, wsclient requires Axis2 2.x, if the project includes older Axis libraries, the user might observe AxisConfigBuilder issues and will need to either target a pre-9.12.x wsclient, or update included Axis2 libs to 2.x+
+</details>
+
+<details>
+<summary><b>Java Version Mismatch in HPCC4J 9.12.x+</summary>
+Our Apache Axis dependency, as of version 2.0, requires Java 8 but utilizes Java 11 function signatures, which breaks our compatibility with Java 8 runtimes. As a result we will officially be moving up to Java 11 as our minimum supported version in HPCC4J 10.2. The workaround for this issue is to upgrade the Java environment to Java 11.
 </details>
